@@ -1,3 +1,7 @@
 .DS_Store
 __pycache__/
 *.pyc
+data/
+cnn_model.pth
+test_model.pth
+test_helper_lib.py

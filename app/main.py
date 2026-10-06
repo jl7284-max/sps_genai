@@ -4,9 +4,13 @@ from pydantic import BaseModel
 from app.bigram_model import BigramModel
 from app.embedding_model import EmbeddingModel
 
+from fastapi import UploadFile, File
+from app.image_classifier import ImageClassifier
 
 app = FastAPI()
-
+image_classifier = ImageClassifier(
+    model_path="assignment2_cnn.pth"
+)
 
 # -------------------------
 # Bigram Model
@@ -62,4 +66,20 @@ def get_embedding(request: EmbeddingRequest):
         "word": request.word,
         "dimension": len(embedding),
         "embedding": embedding
+    }
+
+@app.post("/classify")
+async def classify_image(
+    file: UploadFile = File(...)
+):
+    image_bytes = await file.read()
+
+    prediction = image_classifier.predict(
+        image_bytes
+    )
+
+    return {
+        "filename": file.filename,
+        "predicted_class_id": prediction["class_id"],
+        "predicted_class": prediction["class_name"]
     }

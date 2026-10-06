@@ -22,5 +22,7 @@ RUN uv sync --frozen --no-install-project
 RUN /code/.venv/bin/python -m spacy download en_core_web_lg
 
 COPY ./app /code/app
+COPY ./helper_lib /code/helper_lib
+COPY assignment2_cnn.pth /code/assignment2_cnn.pth
 
 CMD ["/code/.venv/bin/uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "80"]
