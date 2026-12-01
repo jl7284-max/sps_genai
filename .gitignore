@@ -5,3 +5,6 @@ data/
 cnn_model.pth
 test_model.pth
 test_helper_lib.py
+
+module9_gpt2_sft/
+assignment5_gpt2_rl/
